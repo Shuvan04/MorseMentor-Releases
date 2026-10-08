@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MorseMentor</title>
+<meta name="description" content="Learn, practise and decode Morse code: sending practice, teaching, Listening Mode and CW Studio.">
+<meta name="author" content="Shuvan CoderHub">
+<meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121726" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1.1 1.1 0 0 0 1.68.94l10.2-6.4a1.1 1.1 0 0 0 0-1.88L9.68 4.66A1.1 1.1 0 0 0 8 5.6z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect fill="currentColor" x="8.6" y="2.6" width="6.8" height="12" rx="3.4"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><rect fill="currentColor" x="11" y="17.4" width="2" height="3.6" rx="1"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="4.6" cy="12.2" rx="3.4" ry="1.9"/><rect x="5" y="11" width="15.6" height="2.3" rx="1.15"/><circle cx="14.6" cy="8.6" r="2"/><rect x="13.1" y="13" width="3" height="4.4" rx=".6"/><rect x="18.6" y="8.2" width="2.2" height="9.2" rx=".6"/><rect x="8.4" y="13.8" width="1.8" height="3.6" rx=".5"/><rect x="6.4" y="17" width="16" height="2.6" rx="1.3"/></g></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M3.6 9.3h3.3l4.6-3.9a.9.9 0 0 1 1.5.7v11.8a.9.9 0 0 1-1.5.7l-4.6-3.9H3.6a1 1 0 0 1-1-1V10.3a1 1 0 0 1 1-1z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-speaker-low" viewBox="0 0 24 24"><path fill="currentColor" d="M5.6 9.3h3.3l4.6-3.9a.9.9 0 0 1 1.5.7v11.8a.9.9 0 0 1-1.5.7l-4.6-3.9H5.6a1 1 0 0 1-1-1V10.3a1 1 0 0 1 1-1z"/><path d="M18 9a4.2 4.2 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4.2 16.8a8.2 8.2 0 1 1 15.6 0"/><path d="M12 15l3.6-4.6"/></g><circle cx="12" cy="15" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-lines" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="5.6" width="16" height="2.6" rx="1.3"/><rect x="4" y="10.7" width="16" height="2.6" rx="1.3"/><rect x="4" y="15.8" width="10" height="2.6" rx="1.3"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="9.5" width="2.2" height="5" rx="1.1"/><rect x="7" y="6" width="2.2" height="12" rx="1.1"/><rect x="11" y="3.5" width="2.2" height="17" rx="1.1"/><rect x="15" y="7.5" width="2.2" height="9" rx="1.1"/><rect x="19" y="10" width="2.2" height="4" rx="1.1"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="currentColor"><path d="M11.3 4.2a1.6 1.6 0 0 1 1.4 0l9 4.3a.8.8 0 0 1 0 1.44l-9 4.3a1.6 1.6 0 0 1-1.4 0l-9-4.3a.8.8 0 0 1 0-1.44z"/><path d="M6.2 13.2v3.1c0 1.6 2.6 3.1 5.8 3.1s5.8-1.5 5.8-3.1v-3.1l-4.4 2.1a3.2 3.2 0 0 1-2.8 0z"/><rect x="20.2" y="9.4" width="1.6" height="6" rx=".8"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="12" r="3.3" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="outbar">
+  <div class="pages" role="tablist" aria-label="Pages">
+    <button role="tab" data-pg="practice" class="on" title="Practice (Ctrl+Shift+P)"><svg><use href="#i-play"/></svg>Practice</button>
+    <button role="tab" data-pg="listen" title="Listening Mode (Ctrl+Shift+L)"><svg><use href="#i-mic"/></svg>Listening Mode</button>
+    <button role="tab" data-pg="cw" title="CW Studio (Ctrl+Shift+K)"><svg class="wide"><use href="#i-key"/></svg>CW Studio</button>
+  </div>
+</div>
+
+<div class="win">
+  <nav class="menu" id="menu">
+    <div class="mi"><button class="mb">File</button><div class="dd">
+      <button data-act="loadPractice">Load practice text<kbd>Ctrl+L</kbd></button>
+      <button data-act="openFile">Open any file…<kbd>Ctrl+O</kbd></button>
+    </div></div>
+    <div class="mi"><button class="mb">Edit</button><div class="dd">
+      <button data-act="toggleUpper">Toggle uppercase<kbd>Ctrl+Shift+U</kbd></button>
+    </div></div>
+    <div class="mi"><button class="mb">Advanced</button><div class="dd">
+      <button data-act="fastMode">Fast mode (6–40 WPM)</button>
+      <button data-act="slowMode">Slow mode (3–20 WPM)</button>
+      <hr>
+      <button data-act="generate">Random chars: generate string</button>
+      <button data-act="dits" id="mDits">Dits</button>
+      <button data-act="tone" id="mTone">Test tone</button>
+      <button data-act="teachStrings">Teaching strings…</button>
+      <hr>
+      <button data-act="resetSettings">Reset saved settings</button>
+    </div></div>
+    <div class="mi"><button class="mb">Listen</button><div class="dd">
+      <button data-act="pg-practice">Practice<kbd>Ctrl+Shift+P</kbd></button>
+      <button data-act="pg-listen">Listening Mode<kbd>Ctrl+Shift+L</kbd></button>
+      <button data-act="pg-cw">CW Studio (key practice)<kbd>Ctrl+Shift+K</kbd></button>
+    </div></div>
+    <div class="mi"><button class="mb">Notepad</button><div class="dd">
+      <button data-act="notepad">Show notepad</button>
+    </div></div>
+    <div class="mi"><button class="mb">Help</button><div class="dd">
+      <button data-act="help">MorseMentor help<kbd>F1</kbd></button>
+      <button data-act="helpSending">Learning to send</button>
+      <button data-act="helpHistory">Version history</button>
+      <hr>
+      <button data-act="about">About MorseMentor</button>
+    </div></div>
+    <span class="grow"></span>
+    <div class="viewwrap">
+      <button class="menubtn" id="settingsBtn" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-gear"/></svg>Settings<svg class="chev"><use href="#i-chev"/></svg></button>
+      <div class="pop" id="settingsPop" hidden>
+        <div class="poptitle">Show in window</div>
+        <label class="prow"><span>Quick start</span><span class="sw"><input type="checkbox" data-set="showQuickscreen"><i></i></span></label>
+        <label class="prow"><span>Progress bar</span><span class="sw"><input type="checkbox" data-set="showProgress"><i></i></span></label>
+        <label class="prow"><span>Clock</span><span class="sw"><input type="checkbox" data-set="showClock"><i></i></span></label>
+        <div class="prow nohover"><span>Clock format</span><span class="seg mini" id="clockFmt"><button data-v="0">24-hour</button><button data-v="1">12-hour</button></span></div>
+        <div class="popsep"></div>
+        <label class="prow"><span>Save settings automatically</span><span class="sw"><input type="checkbox" data-set="autoSave"><i></i></span></label>
+      </div>
+    </div>
+  </nav>
+
+  <main class="body">
+    <!-- PRACTICE -->
+    <section class="pg" id="pg-practice">
+      <div class="cols">
+        <div class="panel">
+          <div class="ph"><h2><svg><use href="#i-speaker"/></svg>Sound</h2><span class="hint" id="modeHint">Slow mode</span></div>
+          <div class="msl" title="Speed of each character."><div class="mlabel">Character speed</div><div class="mrow"><svg class="mico"><use href="#i-gauge"/></svg><input type="range" id="charWPM" step="1"><b class="val" id="vCharWPM"></b></div></div>
+          <div class="msl" title="Overall speed (Farnsworth spacing). Below the character speed, the gaps between characters and words are stretched."><div class="mlabel">Text speed</div><div class="mrow"><svg class="mico"><use href="#i-lines"/></svg><input type="range" id="textWPM" step="1"><b class="val" id="vTextWPM"></b></div></div>
+          <div class="msl"><div class="mlabel">Tone</div><div class="mrow"><svg class="mico"><use href="#i-wave"/></svg><input type="range" id="frequency" min="500" max="1000" step="10"><b class="val" id="vFrequency"></b></div></div>
+          <div class="msl"><div class="mlabel">Volume</div><div class="mrow"><svg class="mico"><use href="#i-speaker-low"/></svg><input type="range" id="volume" min="0" max="1" step="0.05"><b class="val" id="vVolume"></b></div></div>
+          <div class="grid3">
+            <button class="btn small" data-preset="12,5" title="12 WPM characters, 5 WPM text">Beginner</button>
+            <button class="btn small" data-preset="18,10" title="18 WPM characters, 10 WPM text">Practice</button>
+            <button class="btn small" data-preset="25,20" title="25 WPM characters, 20 WPM text (Fast mode)">Exam</button>
+          </div>
+          <div class="grid2">
+            <button class="btn" id="toneBtn">Test tone</button>
+            <button class="btn" id="ditsBtn">Dits</button>
+          </div>
+          <details>
+            <summary>Tone shape</summary>
+            <div class="opts1">
+              <div class="opt"><span title="Lower makes elements 'clickier', higher makes them 'woolier'.">Rise/fall time</span><span class="num" data-num="riseMs" data-min="1" data-max="20" data-suffix=" ms"></span></div>
+              <div class="opt"><span>Harmonics</span><span class="num" data-num="harmonics" data-min="0" data-max="5"></span></div>
+              <label class="check"><span class="sw"><input type="checkbox" data-set="squareWave"><i></i></span>Square wave</label>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel send">
+          <div class="ph"><h2><svg><use href="#i-lines"/></svg>Text to send</h2><span class="hint" id="practiceCount"></span></div>
+          <div class="row">
+            <span class="muted">Practice text</span>
+            <span class="num" data-num="practiceNumber" data-min="1" data-max="949" data-edit="1"></span>
+            <button class="btn" data-act="loadPractice">Load</button>
+            <span class="grow"></span>
+            <button class="btn quiet" data-act="openFile">Open file…</button>
+          </div>
+          <div class="row">
+            <input class="field" id="randomChars" placeholder="Group letters, e.g. kmrsu" autocomplete="off">
+            <span class="num" data-num="groupCount" data-min="1" data-max="500" title="Number of groups"></span>
+            <button class="btn" data-act="generate" title="Generate random 5-character groups from these letters.">Generate</button>
+            <button class="btn quiet" data-act="useTeachSet" title="Fill in the characters currently in use in Teach.">Use teach set</button>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="sendBtn" title="Send the text in the box (Ctrl+Enter)."><svg><use href="#i-play"/></svg>Send text</button>
+            <button class="btn" id="pauseBtn" disabled><svg><use href="#i-pause"/></svg><span>Pause</span></button>
+            <button class="btn" id="stopBtn" disabled title="Stop sending and show the text that was sent."><svg><use href="#i-stop"/></svg>Stop</button>
+            <span class="grow"></span>
+            <button class="btn quiet" id="recBtn">Record to WAV…</button>
+          </div>
+          <details>
+            <summary>Sending options</summary>
+            <div class="opts">
+              <div class="opt"><span>Pause after chars</span><span class="num" data-num="pauseAfterChars" data-min="0" data-max="1000" data-step="5" data-off="1"></span></div>
+              <div class="opt"><span>Pause after min</span><span class="num" data-num="pauseAfterMins" data-min="0" data-max="60" data-off="1"></span></div>
+              <div class="opt"><span>Clear after chars</span><span class="num" data-num="clearAfterChars" data-min="0" data-max="1000" data-step="5" data-off="1"></span></div>
+              <label class="check"><span class="sw"><input type="checkbox" data-set="clearAfterPause"><i></i></span>Clear after pause</label>
+              <label class="check"><span class="sw"><input type="checkbox" data-set="showText"><i></i></span>Show text while sending</label>
+              <label class="check"><span class="sw"><input type="checkbox" data-set="resumeFromCursor"><i></i></span>Continue from cursor</label>
+              <div class="opt"><span>Font size</span><span class="num" data-num="fontSize" data-min="9" data-max="48"></span></div>
+              <label class="check"><span class="sw"><input type="checkbox" data-set="monospaced"><i></i></span>Monospaced font</label>
+            </div>
+          </details>
+        </div>
+
+        <div class="panel">
+          <div class="ph"><h2><svg><use href="#i-cap"/></svg>Teach</h2><span class="hint" id="teachCount"></span></div>
+          <div class="seg" id="teachSeg"><button data-v="0">Howard</button><button data-v="1">Koch</button><button data-v="2">Alpha/Num</button><button data-v="3">Custom</button></div>
+          <input class="field" id="customTeach" placeholder="Custom teaching characters" autocomplete="off" hidden>
+          <div class="order" id="order"></div>
+          <div class="opt"><span>Characters to start</span><span class="num" data-num="teachStart" data-min="2" data-max="40"></span></div>
+          <div class="answer" id="answer">Type what you hear</div>
+          <div class="row">
+            <button class="btn primary" id="teachStart"><svg><use href="#i-play"/></svg>Start teach</button>
+            <button class="btn" id="teachStop" disabled><svg><use href="#i-stop"/></svg>Stop</button>
+          </div>
+          <div class="inuse" id="inUse" hidden></div>
+          <div class="mastery"><span class="muted">Mastery</span><div class="track"><div id="mfill"></div></div><b id="mval">0</b></div>
+          <div class="hist" id="hist" hidden></div>
+        </div>
+      </div>
+
+      <div class="tip" id="tip">
+        <span><b>Quick start.</b> To practise copying, load a practice text and press Send text. To learn new letters, pick a teaching order, press Start teach and type each character you hear. If you don't know it, wait and it's shown.</span>
+        <button class="x" id="tipx" aria-label="Hide quick start" title="Hide (turn back on in Settings)">✕</button>
+      </div>
+
+      <div class="editor grow-y">
+        <div class="edhead"><span id="edlabel">Text to be sent · type, paste, load or generate</span><button class="btn quiet" id="editBtn" hidden>Edit text</button></div>
+        <textarea id="text" spellcheck="false"></textarea>
+        <div class="display" id="display" hidden></div>
+      </div>
+
+      <div class="foot">
+        <div class="prog" id="prog"><div id="pfill"></div></div>
+        <div class="clock" id="clock"></div>
+      </div>
+    </section>
+
+    <!-- LISTENING MODE -->
+    <section class="pg" id="pg-listen" hidden>
+      <div class="lgrid">
+        <div class="panel fit">
+          <div class="ph"><h2><svg><use href="#i-mic"/></svg>Listening Mode</h2><span class="hint" id="lsrc">Microphone</span></div>
+          <div class="pillrow"><span class="pill">Tone <b id="lf">—</b></span><span class="pill">Speed <b id="lw">—</b></span><span class="pill">Signal <b id="ls">—</b></span></div>
+          <div class="meter" id="meter"></div>
+          <div class="row" id="fileRow" hidden><div class="track grow"><div id="ffill"></div></div><span class="muted" id="fpct">0%</span><button class="btn danger" id="fileStop">Stop</button></div>
+          <div class="msl"><div class="mlabel">Sensitivity</div><div class="mrow"><input type="range" id="sens" min="0" max="1" step="0.05" value="0.5"><b class="val" id="vSens">Normal</b></div></div>
+          <div class="row">
+            <button class="btn primary" id="listenBtn"><svg><use href="#i-mic"/></svg><span>Start listening</span></button>
+            <button class="btn" id="audioFileBtn" title="Decode Morse from an audio file (MP3, WAV, M4A…). You can also drop a file here.">Open audio file…</button>
+            <button class="btn" id="lclear">Clear</button>
+          </div>
+          <div class="row">
+            <label class="check"><span class="sw"><input type="checkbox" id="along"><i></i></span>Play along while decoding a file</label>
+            <span class="grow"></span>
+            <button class="btn quiet" id="lcopy">Copy text</button>
+          </div>
+          <div class="muted small" id="lstatus">Press Start listening to decode Morse code from the microphone, or open an audio file.</div>
+        </div>
+        <div class="lcol">
+          <div class="editor grow-y"><div class="edhead"><span>Morse code</span></div><div class="out mono" id="lmor"></div></div>
+          <div class="editor grow-y"><div class="edhead"><span>Decoded text</span></div><div class="out mono big" id="ldec"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CW STUDIO -->
+    <section class="pg" id="pg-cw" hidden>
+      <div class="lgrid cw">
+        <div class="lcol">
+          <div class="panel fit">
+            <div class="ph"><h2><svg class="wide"><use href="#i-key"/></svg>CW Studio</h2><span class="hint">Hold the Space bar, or press the pads</span></div>
+            <div class="seg" id="kmode"><button data-v="0">Straight key</button><button data-v="1">Iambic A</button><button data-v="2">Iambic B</button></div>
+            <div class="pads" id="pads"></div>
+            <div class="row"><span class="dot" id="keyLight"></span><span class="pat mono" id="kpat"></span><span class="grow"></span><b id="kspeed"></b></div>
+            <div class="msl"><div class="mlabel" id="kspeedTitle">Keyer speed</div><div class="mrow"><svg class="mico"><use href="#i-gauge"/></svg><input type="range" id="keyerWPM" min="5" max="40" step="1"><b class="val" id="vKeyerWPM"></b></div></div>
+            <div class="muted small" id="khelp"></div>
+            <div class="row"><button class="btn" id="tableBtn">Character table</button><button class="btn" id="kclear">Clear</button></div>
+          </div>
+          <div class="editor grow-y"><div class="edhead"><span>What you keyed</span></div><div class="out mono" id="kmor"></div></div>
+          <div class="editor grow-y"><div class="edhead"><span>Decoded text</span></div><div class="out mono big" id="kdec"></div></div>
+        </div>
+        <div class="panel fit">
+          <div class="ph"><h2><svg><use href="#i-target"/></svg>Sending drill</h2><span class="hint" id="dkind"></span></div>
+          <div class="seg" id="dseg"></div>
+          <div class="target"><div class="muted small">Key this</div><div class="mono" id="dtarget"></div><div class="mono" id="dhint"></div></div>
+          <label class="check"><span class="sw"><input type="checkbox" id="dshow"><i></i></span>Show the dots and dashes</label>
+          <div class="row"><button class="btn primary" id="dstart"><svg><use href="#i-play"/></svg><span>Start drill</span></button><button class="btn" id="dlisten" disabled>Listen</button><button class="btn" id="dskip" disabled>Skip</button></div>
+          <div class="small" id="dfeed"></div>
+          <div class="stats3"><div><span class="muted small">Done</span><b id="ddone">0</b></div><div><span class="muted small">Accuracy</span><b id="dacc">—</b></div><div><span class="muted small">Right / wrong</span><b id="drw">0 / 0</b></div></div>
+          <button class="btn quiet left" id="dreset">Reset score</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="status" id="status">Load text into the text box, or press Start teach.</div>
+</div>
+
+<!-- Dialogs -->
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <div class="row end"><button class="btn primary" value="ok">Done</button></div>
+  </form>
+</dialog>
+
+<input type="file" id="textFile" accept=".txt,.text,.htm,.html,text/*" hidden>
+<input type="file" id="audioFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.aif,.aiff" hidden>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

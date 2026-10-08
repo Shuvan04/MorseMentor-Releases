@@ -1,0 +1,10 @@
+{
+  "name": "MorseMentor",
+  "short_name": "MorseMentor",
+  "description": "Learn, practise and decode Morse code.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef1f7",
+  "theme_color": "#1a84ec",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

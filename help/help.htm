@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MorseMentor Help</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 -apple-system, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; }
+  code, kbd { font-family: ui-monospace, Menlo, monospace; }
+  kbd { border: 1px solid #8886; border-radius: 4px; padding: 0 4px; }
+  td { vertical-align: top; padding: 2px 10px 2px 0; }
+</style>
+</head>
+<body>
+<h1>MorseMentor Help</h1>
+<p>MorseMentor is a Morse code trainer for macOS, developed by <b>Shuvan CoderHub</b>. It is based on the NZART Morse Teaching Program by ZL1AN (SK) and ZL1AF.
+It has two jobs: <b>Teach</b> helps you learn the characters, and <b>Send Text</b> gives you copying practice.</p>
+<p>See also: <a href="SENDING.HTM">Learning to Send</a> (using a key).</p>
+
+<h2>Teaching the characters</h2>
+<ol>
+  <li>Choose a teaching string: <b>Howard</b>, <b>Koch</b>, <b>Alpha/Num</b>, or your own <b>Custom</b> order. The string sets the order in which new characters are added.</li>
+  <li>Set <b>Characters to start</b> (2 if you're a beginner). Your progress is remembered, so next time it starts where you left off.</li>
+  <li>Press <b>Start Teach</b>. Type each character you hear on the keyboard.</li>
+  <li>If you don't know a character, just wait. It is shown and played again. A wrong answer also shows and replays the right one.</li>
+  <li>When you know every character in use well, a new one is added automatically.</li>
+  <li>Press <b>Stop Teach</b> (or <kbd>Esc</kbd>) to stop. The <b>mastery rating</b> shows how far through the whole string you are. At 100 you have mastered every character.
+      The <b>error histogram</b> shows which characters you got wrong most.</li>
+</ol>
+
+<h2>Copying practice (Send Text)</h2>
+<ul>
+  <li><b>Load Practice Text</b> loads one of the 949 supplied practice texts (news items and typical amateur radio contacts). Enter its number first.</li>
+  <li><b>Load Any File…</b> loads any text file. You can also type or paste text straight into the box.</li>
+  <li><b>Generate String</b> makes random 5-letter groups from the characters you type in the box next to it. <b>Use Teach Set</b> fills in the characters you've learned in Teach.</li>
+  <li>Press <b>Send Text</b> (<kbd>⌘↩</kbd>). <b>Pause</b> (<kbd>⌘P</kbd>) pauses and resumes. <b>Abort/Show Text</b> (<kbd>⌘.</kbd>) stops and shows only the part that was sent, so you can check your copy.</li>
+  <li>Turn off <b>Show text while sending</b> to hide the text while it's sent. You'll see it when you pause, stop, or finish.</li>
+  <li><b>Pause after X chars / X min</b> pauses sending automatically. <b>Clear after X chars</b> and <b>Clear after pause</b> clear what has been sent from the box.</li>
+  <li><b>Continue from cursor position</b> starts sending from where you click in the text.</li>
+  <li>Prosigns can be written in angle brackets, e.g. <code>&lt;AR&gt;</code>, <code>&lt;SK&gt;</code>, <code>&lt;BT&gt;</code>, <code>&lt;KN&gt;</code>.</li>
+  <li><b>Record Output…</b> saves everything that is sent to a WAV file until you press <b>Stop Recording</b>.</li>
+</ul>
+
+<h2>Listening Mode (decode Morse from the microphone)</h2>
+<ol>
+  <li>Open it with the <b>Listening Mode</b> button at the bottom of the main window, or <b>Listen → Listening Mode</b> (<kbd>⇧⌘L</kbd>).</li>
+  <li>Press <b>Start Listening</b>. The first time, macOS asks for permission to use the microphone. The microphone stays on until you press <b>Stop Listening</b> or close the window.</li>
+  <li>Play Morse code near the microphone (from a radio, another computer, or a practice oscillator). MorseMentor finds the tone automatically, at any pitch from 300 to 3000 Hz.</li>
+  <li>The top screen shows the <b>Morse code</b> as it's heard: dots and dashes, with <code>/</code> between words. The bottom screen shows the <b>decoded text</b>.</li>
+</ol>
+<p><b>Decoding an audio file:</b> press <b>Open Audio File…</b>, or drag an audio file (MP3, WAV, M4A, AIFF, CAF…) onto the Listening Mode window.
+The whole file is decoded at full speed, with a progress bar and a <b>Stop</b> button. Tick <b>Play file aloud while decoding</b> to hear the file and watch it decode in real time instead.
+The decoded file is added below whatever is already on the screens. Press <b>Clear</b> first to start fresh.</p>
+<p>The indicators show the <b>frequency</b> of the tone being decoded ("Searching" when there isn't one), a green <b>signal light</b> that is lit while the tone is on, the signal level, and the estimated <b>speed</b> in WPM.
+The speed is worked out automatically and follows the sender, including Farnsworth spacing and hand keying.</p>
+<p>Only a steady-pitched, keyed Morse tone is decoded. Before anything is shown, MorseMentor waits until it has heard several
+clean beeps at exactly the same pitch within a few seconds. The frequency shows in orange with a question mark while it checks.
+Then it decodes from the start of the signal, so nothing is lost. Speech, noise, chords and continuous tones or hums are ignored.
+Singing or instruments that hold steady notes can occasionally be mistaken for Morse.
+If a real signal is missed, move <b>Sensitivity</b> towards <i>Sensitive</i>. If stray letters appear, move it towards <i>Strict</i>.
+Unrecognised characters show as <code>*</code>. <b>Copy Text</b> copies the decoded text, and <b>Clear</b> empties both screens.
+Audio is only analysed as it arrives. Nothing is recorded or sent anywhere.</p>
+
+<h2>Sound settings</h2>
+<table>
+  <tr><td><b>Character speed</b></td><td>How fast each character is sent.</td></tr>
+  <tr><td><b>Text speed</b></td><td>The overall speed. When it's below the character speed, the extra time goes into the gaps between characters and words (Farnsworth spacing). This way you learn each character at full speed.</td></tr>
+  <tr><td><b>Audio frequency</b></td><td>Tone pitch, 500–1000 Hz.</td></tr>
+  <tr><td><b>Rise/fall time</b></td><td>Lower makes elements "clickier", higher makes them "woolier".</td></tr>
+  <tr><td><b>Harmonics / Square wave</b></td><td>Adds harmonics for a harsher, buzzier tone.</td></tr>
+  <tr><td><b>Test Tone / Dits</b></td><td>Plays a steady tone or continuous dits, handy for setting volume and pitch.</td></tr>
+</table>
+
+<h2>Menus</h2>
+<ul>
+  <li><b>Advanced</b>: Save and Load Settings, Fast Mode (6–40 WPM), Slow Mode (3–20 WPM), Dits, Toggle Tone, Teaching Strings, and Reset Saved Settings.
+      With <b>Auto Save/Load Settings</b> ticked, your settings are kept between sessions automatically.</li>
+  <li><b>Edit → Toggle Uppercase</b> switches the text between upper and lower case.</li>
+  <li><b>Notepad</b>: a place to keep notes on your progress. It is saved in <code>~/Library/Application Support/MorseMentor/Notepad.txt</code>.</li>
+</ul>
+</body>
+</html>
