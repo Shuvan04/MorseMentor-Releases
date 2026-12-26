@@ -32,7 +32,7 @@ function normalize() {
   const [lo, hi] = speedRange();
   S.charWPM = Math.min(Math.max(S.charWPM, lo), hi);
   S.textWPM = Math.min(Math.max(S.textWPM, lo), S.charWPM);
-  S.startAfterSecs = Math.min(Math.max(S.startAfterSecs | 0, 0), 60);
+  S.startAfterSecs = Math.min(Math.max(S.startAfterSecs | 0, 0), 20);
   S.keyerMode = Math.min(Math.max(S.keyerMode | 0, 0), 2);
   S.keyerWPM = Math.min(Math.max(S.keyerWPM, 5), 40);
 }
