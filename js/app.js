@@ -12,7 +12,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const DEFAULTS = {
   charWPM: 18, textWPM: 10, frequency: 700, riseMs: 5, harmonics: 0, squareWave: false, volume: 0.8, fastMode: false,
   fontSize: 16, monospaced: true, showText: true, showClock: true, showProgress: true, showQuickscreen: true, clock12Hour: false,
-  pauseAfterChars: 0, pauseAfterMins: 0, clearAfterChars: 0, clearAfterPause: false, resumeFromCursor: false,
+  startAfterSecs: 0, pauseAfterChars: 0, pauseAfterMins: 0, clearAfterChars: 0, clearAfterPause: false, resumeFromCursor: false,
   practiceNumber: 1, randomChars: '', groupCount: 20, groupSize: 5,
   teachString: 1, customTeach: 'etaoinshrdlu', teachStart: [2, 2, 2, 2],
   autoSave: true, keyerMode: 0, keyerWPM: 18,
@@ -32,6 +32,7 @@ function normalize() {
   const [lo, hi] = speedRange();
   S.charWPM = Math.min(Math.max(S.charWPM, lo), hi);
   S.textWPM = Math.min(Math.max(S.textWPM, lo), S.charWPM);
+  S.startAfterSecs = Math.min(Math.max(S.startAfterSecs | 0, 0), 60);
   S.keyerMode = Math.min(Math.max(S.keyerMode | 0, 0), 2);
   S.keyerWPM = Math.min(Math.max(S.keyerWPM, 5), 40);
 }
@@ -87,6 +88,7 @@ let tokens = [], sendText = '', nextIdx = 0, nextTime = 0, hi = 0;
 let tokStart = [], sources = [];
 let manualPause = false, holdScheduling = false, charsSincePause = 0, secondsSincePause = 0;
 let symbolsSent = 0, totalSymbols = 0, sendStart = 0, sentEnd = 0, displayStart = 0, progress = 0;
+let countdown = 0, countdownTimer = null;   // seconds left before sending starts
 let recording = null;              // array of Float32Array chunks while recording
 
 function setText(s) {
@@ -124,6 +126,8 @@ function send() {
   sendText = textEl.value;
   const start = S.resumeFromCursor ? textEl.selectionStart : 0;
   tokens = M.tokenize(sendText, start);
+  // Nothing after the cursor (it sits at the end right after pasting): send it all.
+  if (!tokens.length) tokens = M.tokenize(sendText);
   totalSymbols = tokens.filter((t) => t.pattern).length;
   if (!totalSymbols) { status('Nothing to send. Type or load some text first.'); return; }
   nextIdx = 0; hi = 0; sources = []; tokStart = [];
@@ -132,14 +136,35 @@ function send() {
   sendStart = sentEnd = displayStart = tokens[0].start;
   nextTime = c.currentTime + 0.08;
   sendState = 'sending'; mode = 'sending';
-  status('Sending. Stop shows the text that was sent.');
+  startCountdown();
+  status(sendingStatus());
   pump();
   refreshText();
 }
 
+const sendingStatus = () => (countdown > 0 ? `Sending starts in ${countdown} s. Press Stop to cancel.` : 'Sending. Stop shows the text that was sent.');
+
+/** Holds the first tone back for the "Start after" time. Pausing also pauses the countdown. */
+function startCountdown() {
+  clearInterval(countdownTimer);
+  countdown = S.startAfterSecs;
+  if (countdown <= 0) return;
+  countdownTimer = setInterval(() => {
+    if (manualPause) return;
+    countdown--;
+    status(sendingStatus());
+    if (countdown <= 0) {
+      clearInterval(countdownTimer);
+      nextTime = ctx.currentTime + 0.08;
+      pump();
+    }
+    refreshText();
+  }, 1000);
+}
+
 /** Keeps about half a second of Morse queued ahead of what is being heard. */
 function pump() {
-  if (sendState !== 'sending' || manualPause) return;
+  if (sendState !== 'sending' || manualPause || countdown > 0) return;
   const k = keying(), c = audio();
   while (!holdScheduling && nextIdx < tokens.length && nextTime < c.currentTime + 0.6) {
     const t = tokens[nextIdx];
@@ -158,7 +183,7 @@ function pump() {
 
 /** Runs ~30 times a second: moves the highlight with the sound and refills the queue. */
 function tickSend() {
-  if (sendState !== 'sending' || manualPause || !ctx) return;
+  if (sendState !== 'sending' || manualPause || countdown > 0 || !ctx) return;
   const now = ctx.currentTime;
   let moved = false;
   while (hi < nextIdx && tokStart[hi] <= now) {
@@ -200,7 +225,7 @@ function togglePause() {
       nextTime = Math.max(nextTime, ctx.currentTime + 0.05);
     }
     sendState = 'sending';
-    status('Sending. Stop shows the text that was sent.');
+    status(sendingStatus());
     pump();
   }
   refreshText();
@@ -211,6 +236,14 @@ function abort(show = true) {
   sources = [];
   if (manualPause && ctx) { manualPause = false; ctx.resume(); }
   sendState = 'idle';
+  clearInterval(countdownTimer);
+  if (countdown > 0) {   // nothing was sent yet: go back to the text
+    countdown = 0;
+    mode = 'edit';
+    if (show) status('Cancelled before sending started.');
+    refreshText();
+    return;
+  }
   mode = show ? 'review' : 'edit';
   if (show) status('Stopped. The box shows only the text that was sent.');
   refreshText();
@@ -226,7 +259,7 @@ function finish() {
 }
 
 setInterval(() => {
-  if (sendState === 'sending' && !manualPause) {
+  if (sendState === 'sending' && !manualPause && countdown <= 0) {
     secondsSincePause++;
     if (S.pauseAfterMins > 0 && secondsSincePause >= S.pauseAfterMins * 60) holdScheduling = true;
   }
@@ -921,7 +954,7 @@ function refreshText() {
   displayEl.hidden = editing;
   $('editBtn').hidden = mode !== 'review';
   $('edlabel').textContent = mode === 'edit' ? 'Text to be sent · type, paste, load or generate'
-    : mode === 'review' ? 'Text that was sent' : sendState === 'paused' ? 'Paused' : 'Sending…';
+    : mode === 'review' ? 'Text that was sent' : sendState === 'paused' ? 'Paused' : countdown > 0 ? `Starting in ${countdown} s…` : 'Sending…';
   if (!editing) {
     const t = sendText, end = Math.min(sentEnd, t.length);
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
