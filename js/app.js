@@ -12,7 +12,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const DEFAULTS = {
   charWPM: 18, textWPM: 10, frequency: 700, riseMs: 5, harmonics: 0, squareWave: false, volume: 0.8, fastMode: false,
   fontSize: 16, monospaced: true, showText: true, showClock: true, showProgress: true, showQuickscreen: true, clock12Hour: false,
-  startAfterSecs: 0, pauseAfterChars: 0, pauseAfterMins: 0, clearAfterChars: 0, clearAfterPause: false, resumeFromCursor: false,
+  startAfterSecs: 0, sendSignals: false, pauseAfterChars: 0, pauseAfterMins: 0, clearAfterChars: 0, clearAfterPause: false, resumeFromCursor: false,
   practiceNumber: 1, randomChars: '', groupCount: 20, groupSize: 5,
   teachString: 1, customTeach: 'etaoinshrdlu', teachStart: [2, 2, 2, 2],
   autoSave: true, keyerMode: 0, keyerWPM: 18,
@@ -130,6 +130,7 @@ function send() {
   if (!tokens.length) tokens = M.tokenize(sendText);
   totalSymbols = tokens.filter((t) => t.pattern).length;
   if (!totalSymbols) { status('Nothing to send. Type or load some text first.'); return; }
+  if (S.sendSignals) tokens = M.withSignals(tokens);
   nextIdx = 0; hi = 0; sources = []; tokStart = [];
   manualPause = false; holdScheduling = false; charsSincePause = 0; secondsSincePause = 0;
   symbolsSent = 0; progress = 0;
@@ -174,9 +175,10 @@ function pump() {
     sources.push(playBuffer(samples, nextTime));
     nextTime += samples.length / c.sampleRate;
     nextIdx++;
-    if (t.pattern) {
+    if (M.isText(t)) {
       charsSincePause++;
-      if (S.pauseAfterChars > 0 && charsSincePause >= S.pauseAfterChars) holdScheduling = true;
+      // No pause once the text is done: the ending signal follows straight on.
+      if (S.pauseAfterChars > 0 && charsSincePause >= S.pauseAfterChars && tokens.slice(nextIdx).some(M.isText)) holdScheduling = true;
     }
   }
 }
@@ -189,7 +191,7 @@ function tickSend() {
   while (hi < nextIdx && tokStart[hi] <= now) {
     const t = tokens[hi];
     sentEnd = t.end;
-    if (t.pattern) {
+    if (M.isText(t)) {
       symbolsSent++;
       if (S.clearAfterChars > 0 && symbolsSent % S.clearAfterChars === 0) displayStart = t.end;
     }
@@ -241,6 +243,12 @@ function abort(show = true) {
     countdown = 0;
     mode = 'edit';
     if (show) status('Cancelled before sending started.');
+    refreshText();
+    return;
+  }
+  if (sentEnd === sendStart) {   // stopped during the starting signal
+    mode = 'edit';
+    if (show) status('Stopped before any text was sent.');
     refreshText();
     return;
   }

@@ -15,6 +15,25 @@ export const PROSIGNS = {
   AR: '.-.-.', SK: '...-.-', BT: '-...-', KN: '-.--.', AS: '.-...', BK: '-...-.-', SOS: '...---...', HH: '........',
 };
 
+export const START_SIGNAL = '-.-.-';
+export const END_SIGNAL = '.-.-.';
+
+/**
+ * Puts the starting signal before the tokens and the ending signal after them, each a
+ * word space away. They cover no text, so nothing extra is highlighted.
+ */
+export function withSignals(tokens) {
+  if (!tokens.length) return tokens;
+  const s = tokens[0].start, e = tokens[tokens.length - 1].end;
+  return [
+    { pattern: START_SIGNAL, start: s, end: s, signal: true }, { pattern: null, start: s, end: s },
+    ...tokens,
+    { pattern: null, start: e, end: e }, { pattern: END_SIGNAL, start: e, end: e, signal: true },
+  ];
+}
+/** True for a character of the text, not a word space or the starting or ending signal. */
+export const isText = (t) => t.pattern !== null && !t.signal;
+
 /** Pattern → text, for decoding. */
 export const REVERSE = (() => {
   const r = {};
